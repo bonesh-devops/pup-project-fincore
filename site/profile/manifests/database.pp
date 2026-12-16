@@ -17,7 +17,7 @@ class profile::database (
     require  => Class['postgresql::server'],
   }
 
-  file { '/var/backups/pg':
+  file { ['/var/backups', '/var/backups/pg']:
     ensure => directory,
     owner  => 'postgres',
     group  => 'postgres',
