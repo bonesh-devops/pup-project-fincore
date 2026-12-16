@@ -37,3 +37,20 @@ sudo ss -tulpn | grep -E ':(8140|8080|8081|5432)\b' || echo "none of those ports
 
 echo -e "\n=== Existing Docker Containers ==="
 docker ps -a 2>/dev/null || echo "docker not available or requires sudo"
+
+STep2:
+# 1. Confirm PostgreSQL is active and listening on 5432
+systemctl is-active postgresql
+sudo ss -tulpn | grep ':5432\b'
+
+# 2. Check puppetdb user, database, and pg_trgm extension
+sudo -u postgres psql -c "\du puppetdb"
+sudo -u postgres psql -l | grep puppetdb
+sudo -u postgres psql -d puppetdb -c "\dx pg_trgm"
+
+# 3. Verify database.ini has the right subname, username, and password
+sudo grep -E '^(subname|username|password)' /etc/puppetlabs/puppetdb/conf.d/database.ini
+
+# 4. Test an actual TCP login as puppetdb (enter your puppetdb password when prompted)
+psql -h localhost -U puppetdb -d puppetdb -c "SELECT current_user, current_database();"
+
