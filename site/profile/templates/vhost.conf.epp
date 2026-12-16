@@ -1,0 +1,13 @@
+<%- | Integer $port,
+      String  $server_name,
+      String  $docroot | -%>
+server {
+    listen <%= $port %>;
+    server_name <%= $server_name %>;
+    root <%= $docroot %>;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

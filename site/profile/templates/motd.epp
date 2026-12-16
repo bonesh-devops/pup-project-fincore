@@ -1,0 +1,8 @@
+<%- | String  $fqdn,
+      String  $os_family,
+      String  $ip_address,
+      Integer $cpu_count,
+      String  $environment | -%>
+FinCore Systems - <%= $fqdn %> (<%= $environment %>)
+OS: <%= $os_family %> | IP: <%= $ip_address %> | CPUs: <%= $cpu_count %>
+Unauthorized access is prohibited.

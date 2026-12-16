@@ -1,0 +1,12 @@
+<%- | Integer $ssh_port,
+      Boolean $permit_root_login,
+      Boolean $password_auth,
+      String  $sftp_subsystem | -%>
+Port <%= $ssh_port %>
+PermitRootLogin <%= $permit_root_login ? { true => 'yes', false => 'no' } %>
+PasswordAuthentication <%= $password_auth ? { true => 'yes', false => 'no' } %>
+PubkeyAuthentication yes
+UsePAM yes
+X11Forwarding no
+PrintMotd yes
+Subsystem sftp <%= $sftp_subsystem %>

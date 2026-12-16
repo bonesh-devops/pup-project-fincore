@@ -1,0 +1,3 @@
+modules/
+.r10k-cache/
+*.pem

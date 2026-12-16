@@ -1,0 +1,8 @@
+---
+profile::base::ntp_servers:
+  - 'time.cloudflare.com'
+  - 'time.google.com'
+
+profile::base::firewall_rules:
+  '999 drop remaining':
+    jump: 'drop'

@@ -1,0 +1,48 @@
+---
+lookup_options:
+  profile::base::ntp_servers:
+    merge: unique
+  profile::base::admin_users:
+    merge: unique
+  profile::base::firewall_rules:
+    merge:
+      strategy: deep
+      knockout_prefix: '--'
+
+profile::base::ntp_servers:
+  - '0.pool.ntp.org'
+  - '1.pool.ntp.org'
+
+profile::base::ssh_port: 22
+profile::base::ssh_permit_root_login: false
+profile::base::ssh_password_auth: false
+
+profile::base::admin_users:
+  - 'opsadmin'
+  - 'audit'
+
+profile::base::firewall_rules:
+  '000 allow icmp':
+    proto: 'icmp'
+    jump: 'accept'
+  '001 allow established':
+    state: ['RELATED', 'ESTABLISHED']
+    jump: 'accept'
+  '022 allow ssh':
+    dport: 22
+    proto: 'tcp'
+    jump: 'accept'
+
+profile::webserver::vhosts:
+  'portal':
+    port: 80
+    server_name: 'portal.fincore.internal'
+    docroot: '/var/www/portal'
+  'api':
+    port: 8080
+    server_name: 'api.fincore.internal'
+    docroot: '/var/www/api'
+
+profile::database::db_name: 'fincore'
+profile::database::db_user: 'fincore_svc'
+profile::database::backup_hour: 2

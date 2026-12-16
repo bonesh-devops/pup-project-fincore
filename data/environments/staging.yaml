@@ -1,0 +1,6 @@
+---
+profile::base::admin_users:
+  - 'qauser'
+
+profile::base::ntp_servers:
+  - '2.pool.ntp.org'

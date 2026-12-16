@@ -1,0 +1,11 @@
+---
+profile::base::ssh_password_auth: true
+
+profile::base::admin_users:
+  - 'devuser'
+
+profile::base::firewall_rules:
+  '100 allow dev debug':
+    dport: 9000
+    proto: 'tcp'
+    jump: 'accept'

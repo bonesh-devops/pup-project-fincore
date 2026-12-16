@@ -1,0 +1,7 @@
+---
+profile::base::ntp_package: 'chrony'
+profile::base::ntp_service: 'chrony'
+profile::base::ntp_config: '/etc/chrony/chrony.conf'
+profile::base::ssh_service: 'ssh'
+profile::base::sftp_subsystem: '/usr/lib/openssh/sftp-server'
+profile::webserver::web_user: 'www-data'
