@@ -1,0 +1,32 @@
+# 1. Create bare Git repo and push production, staging, development
+mkdir -p /opt/git/pup-project-fincore.git
+git init --bare /opt/git/pup-project-fincore.git
+
+cd ~/pup-project-fincore
+git config user.name "bonesh"
+git config user.email "boneshp.devops@gmail.com"
+git init -b production
+git add .
+git commit -m "initial control repo"
+git remote add origin /opt/git/pup-project-fincore.git
+git push origin production
+git checkout -b staging && git push origin staging
+git checkout -b development && git push origin development
+git checkout production
+
+# 2. Configure r10k and deploy all environments + Forge modules
+mkdir -p /etc/puppetlabs/r10k
+cat > /etc/puppetlabs/r10k/r10k.yaml << 'EOF'
+---
+:cachedir: '/var/cache/r10k'
+:sources:
+  :fincore:
+    remote: '/opt/git/pup-project-fincore.git'
+    basedir: '/etc/puppetlabs/code/environments'
+EOF
+
+/opt/puppetlabs/puppet/bin/r10k deploy environment -p -v
+chmod -R a+rX /etc/puppetlabs/code/environments/
+
+# 3. Allow *.fincore.internal certs to auto-sign
+grep -qxF '*.fincore.internal' /etc/puppetlabs/puppet/autosign.conf 2>/dev/null || echo '*.fincore.internal' >> /etc/puppetlabs/puppet/autosign.conf
