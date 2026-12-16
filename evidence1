@@ -1,0 +1,106 @@
+(py312) root@ubuntu:~/pup-project-fincore# /opt/puppetlabs/bin/puppet lookup --environment production --explain profile::base::ntp_servers
+Searching for "lookup_options"
+  Global Data Provider (hiera configuration version 5)
+    Using configuration "/etc/puppetlabs/puppet/hiera.yaml"
+    Hierarchy entry "Classifier Configuration Data"
+      No such key: "lookup_options"
+  Environment Data Provider (hiera configuration version 5)
+    Using configuration "/etc/puppetlabs/code/environments/production/hiera.yaml"
+    Merge strategy hash
+      Hierarchy entry "Per-node data"
+        Path "/etc/puppetlabs/code/environments/production/data/nodes/tcs-puppet-05nov26-vis.asia-south1-b.c.admin-project-npgcpcatalog.internal.yaml"
+          Original path: "nodes/%{trusted.certname}.yaml"
+          Path not found
+      Hierarchy entry "OS family"
+        Path "/etc/puppetlabs/code/environments/production/data/os/Debian.yaml"
+          Original path: "os/%{facts.os.family}.yaml"
+          No such key: "lookup_options"
+      Hierarchy entry "Environment overrides"
+        Path "/etc/puppetlabs/code/environments/production/data/environments/production.yaml"
+          Original path: "environments/%{environment}.yaml"
+          No such key: "lookup_options"
+      Hierarchy entry "Role defaults"
+        Path "/etc/puppetlabs/code/environments/production/data/roles/.yaml"
+          Original path: "roles/%{trusted.extensions.pp_role}.yaml"
+          Path not found
+      Hierarchy entry "Common defaults"
+        Path "/etc/puppetlabs/code/environments/production/data/common.yaml"
+          Original path: "common.yaml"
+          Found key: "lookup_options" value: {
+            "profile::base::ntp_servers" => {
+              "merge" => "unique"
+            },
+            "profile::base::admin_users" => {
+              "merge" => "unique"
+            },
+            "profile::base::firewall_rules" => {
+              "merge" => {
+                "strategy" => "deep",
+                "knockout_prefix" => "--"
+              }
+            }
+          }
+      Merged result: {
+        "profile::base::ntp_servers" => {
+          "merge" => "unique"
+        },
+        "profile::base::admin_users" => {
+          "merge" => "unique"
+        },
+        "profile::base::firewall_rules" => {
+          "merge" => {
+            "strategy" => "deep",
+            "knockout_prefix" => "--"
+          }
+        }
+      }
+  Module data provider for module "profile" not found
+Using merge options from "lookup_options" hash
+Searching for "profile::base::ntp_servers"
+  Merge strategy unique
+    Global Data Provider (hiera configuration version 5)
+      Using configuration "/etc/puppetlabs/puppet/hiera.yaml"
+      Hierarchy entry "Classifier Configuration Data"
+        No such key: "profile::base::ntp_servers"
+    Environment Data Provider (hiera configuration version 5)
+      Using configuration "/etc/puppetlabs/code/environments/production/hiera.yaml"
+      Merge strategy unique
+        Hierarchy entry "Per-node data"
+          Path "/etc/puppetlabs/code/environments/production/data/nodes/tcs-puppet-05nov26-vis.asia-south1-b.c.admin-project-npgcpcatalog.internal.yaml"
+            Original path: "nodes/%{trusted.certname}.yaml"
+            Path not found
+        Hierarchy entry "OS family"
+          Path "/etc/puppetlabs/code/environments/production/data/os/Debian.yaml"
+            Original path: "os/%{facts.os.family}.yaml"
+            No such key: "profile::base::ntp_servers"
+        Hierarchy entry "Environment overrides"
+          Path "/etc/puppetlabs/code/environments/production/data/environments/production.yaml"
+            Original path: "environments/%{environment}.yaml"
+            Found key: "profile::base::ntp_servers" value: [
+              "time.cloudflare.com",
+              "time.google.com"
+            ]
+        Hierarchy entry "Role defaults"
+          Path "/etc/puppetlabs/code/environments/production/data/roles/.yaml"
+            Original path: "roles/%{trusted.extensions.pp_role}.yaml"
+            Path not found
+        Hierarchy entry "Common defaults"
+          Path "/etc/puppetlabs/code/environments/production/data/common.yaml"
+            Original path: "common.yaml"
+            Found key: "profile::base::ntp_servers" value: [
+              "0.pool.ntp.org",
+              "1.pool.ntp.org"
+            ]
+        Merged result: [
+          "time.cloudflare.com",
+          "time.google.com",
+          "0.pool.ntp.org",
+          "1.pool.ntp.org"
+        ]
+    Module data provider for module "profile" not found
+    Merged result: [
+      "time.cloudflare.com",
+      "time.google.com",
+      "0.pool.ntp.org",
+      "1.pool.ntp.org"
+    ]
