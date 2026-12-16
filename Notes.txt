@@ -1,0 +1,39 @@
+echo "=== OS & Hardware ==="
+lsb_release -ds
+hostname -f
+free -h | awk '/Mem:/ {print "RAM:", $2, "(avail:", $7 ")"}'
+df -h / | awk 'NR==2 {print "Disk /:", $4, "free"}'
+
+echo -e "\n=== Installed Packages ==="
+for pkg in puppetserver puppet-agent puppetdb puppetdb-termini postgresql git docker.io docker-ce docker-compose-v2; do
+  dpkg-query -W -f='${Status}\t${Package} (${Version})\n' "$pkg" 2>/dev/null | grep "^install ok" || echo "not installed: $pkg"
+done
+
+echo -e "\n=== Puppet Gems ==="
+for gem in r10k hiera-eyaml puppet-lint; do
+  /opt/puppetlabs/puppet/bin/gem list -i "$gem" >/dev/null 2>&1 && echo "installed: $gem" || echo "not installed: $gem"
+done
+/opt/puppetlabs/bin/puppetserver gem list 2>/dev/null | grep -q hiera-eyaml && echo "puppetserver gem: hiera-eyaml installed" || echo "puppetserver gem: hiera-eyaml missing"
+
+echo -e "\n=== Running Services ==="
+for svc in puppetserver puppetdb postgresql docker; do
+  printf "%-14s %s\n" "$svc:" "$(systemctl is-active $svc 2>/dev/null || echo not-found)"
+done
+
+echo -e "\n=== Existing Puppet / r10k / eyaml / Git Paths ==="
+for path in \
+  /etc/puppetlabs/puppet/puppet.conf \
+  /etc/puppetlabs/puppet/puppetdb.conf \
+  /etc/puppetlabs/puppet/autosign.conf \
+  /etc/puppetlabs/puppet/eyaml \
+  /etc/puppetlabs/r10k/r10k.yaml \
+  /etc/puppetlabs/code/environments \
+  /opt/git/control-repo.git; do
+  [ -e "$path" ] && echo "exists: $path" || echo "missing: $path"
+done
+
+echo -e "\n=== Listening Ports (Puppet 8140, PuppetDB 8080/8081, PG 5432) ==="
+sudo ss -tulpn | grep -E ':(8140|8080|8081|5432)\b' || echo "none of those ports are in use"
+
+echo -e "\n=== Existing Docker Containers ==="
+docker ps -a 2>/dev/null || echo "docker not available or requires sudo"
